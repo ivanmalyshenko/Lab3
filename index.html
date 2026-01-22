@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>ЛР 3 – DOM та галерея зображень</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+    <h1>Лабораторна робота №3</h1>
+    <p class="subtitle">
+        Приклад використання DOM-маніпуляцій у JavaScript: галерея зображень,
+        зміна порядку та параметрів вибраного зображення.
+    </p>
+
+    <div class="layout">
+        <!-- ЛЕВАЯ КОЛОНКА: ГАЛЕРЕЯ -->
+        <section class="gallery-section">
+            <h2>Галерея</h2>
+            <p class="hint">
+                Клацніть по зображенню, щоб вибрати його. Обране зображення виділяється рамкою.
+            </p>
+
+            <div id="gallery" class="gallery">
+                <img src="img1.jpg" alt="Гори" class="gallery-item">
+                <img src="img2.jpeg" alt="Море" class="gallery-item">
+                <img src="img3.jpg" alt="Місто" class="gallery-item">
+                <img src="img4.jpeg" alt="Ліс" class="gallery-item">
+            </div>
+
+            <div class="controls">
+                <button id="btnUp">Вище</button>
+                <button id="btnDown">Нижче</button>
+            </div>
+        </section>
+
+        <!-- ПРАВАЯ КОЛОНКА: НАСТРОЙКИ -->
+        <section class="settings-section">
+            <h2>Налаштування зображення</h2>
+            <p class="hint">
+                Змінюються параметри <strong>обраного</strong> зображення.
+                Якщо зображення не обрано – спочатку клацніть по ньому в галереї.
+            </p>
+
+            <form id="settingsForm">
+                <div class="field">
+                    <label for="imgWidth">Ширина (px):</label>
+                    <input type="number" id="imgWidth" min="50" max="800">
+                </div>
+
+                <div class="field">
+                    <label for="imgHeight">Висота (px):</label>
+                    <input type="number" id="imgHeight" min="50" max="800">
+                </div>
+
+                <div class="field">
+                    <label for="borderWidth">Товщина рамки (px):</label>
+                    <input type="number" id="borderWidth" min="0" max="20">
+                </div>
+
+                <div class="field">
+                    <label for="altText">Alt-текст:</label>
+                    <input type="text" id="altText">
+                </div>
+
+                <div class="buttons">
+                    <button type="button" id="applyBtn">Застосувати</button>
+                    <button type="button" id="resetBtn">Скинути вибране</button>
+                </div>
+            </form>
+
+            <p id="info" class="info"></p>
+        </section>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
